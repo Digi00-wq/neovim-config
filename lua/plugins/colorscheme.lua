@@ -1,17 +1,20 @@
 return {
-  {
-    "rose-pine/neovim",
-    name = "rose-pine",
-    lazy = false,
-    priority = 1000,
-    opts = {
-      styles = {
-        transparency = true,
-      },
+    {
+        "folke/tokyonight.nvim",
+        lazy = true,
+        opts = { style = "moon" },
     },
-    config = function(_, opts)
-      require("rose-pine").setup(opts)
-      vim.cmd("colorscheme rose-pine")
-    end,
-  },
+    {
+        "rose-pine/neovim",
+        name = "rose-pine",
+        styles = {
+            transparency = true,
+        },
+    },
+    {
+        "LazyVim/LazyVim",
+        opts = {
+            colorscheme = "rose-pine",
+        },
+    },
 }

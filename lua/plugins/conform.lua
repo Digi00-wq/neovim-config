@@ -1,40 +1,30 @@
 return {
-  "stevearc/conform.nvim",
-  event = { "BufWritePre" },
-  cmd = { "ConformInfo" },
-  opts = {
-    formatters_by_ft = {
-      c = { "clang-format" },
-      cpp = { "clang-format" },
-      lua = { "stylua" },
-      go = { "gofmt" },
-      javascript = { "prettier" },
-      typescript = { "prettier" },
-      typescriptreact = { "prettier" },
-      json = { "prettier" },
-      markdown = { "prettier" },
-      yaml = { "prettier" },
-      elixir = { "mix" },
-      bash = { "shfmt" },
-      java = { "lsp" },
+    "stevearc/conform.nvim",
+    opts = {
+        formatters_by_ft = {
+            c = { "clang-format" },
+            cpp = { "clang-format" },
+            lua = { "stylua" },
+            go = { "gofmt" },
+            javascript = { "prettier" },
+            typescript = { "prettier" },
+            typescriptreact = { "prettier" },
+            elixir = { "mix" },
+            bash = { "shfmt" },
+        },
+        formatters = {
+            ["clang-format"] = {
+                prepend_args = { "-style=file", "-fallback-style=LLVM" },
+            },
+        },
     },
-    format_on_save = {
-      timeout_ms = 3000,
-      lsp_format = "fallback",
+    keys = {
+        {
+            "<leader>jf",
+            function()
+                require("conform").format({ bufnr = 0 })
+            end,
+            desc = "Format buffer",
+        },
     },
-    formatters = {
-      ["clang-format"] = {
-        prepend_args = { "-style=file", "-fallback-style=LLVM" },
-      },
-    },
-  },
-  keys = {
-    {
-      "<leader>jf",
-      function()
-        require("conform").format({ bufnr = 0, async = true })
-      end,
-      desc = "Format buffer",
-    },
-  },
 }
